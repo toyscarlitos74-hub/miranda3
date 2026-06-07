@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Sustitución // NEO-PURPLE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #0c0813;
+            --purple-light: #d8b4fe;
+            --purple-core: #7c3aed;
+            --purple-dark: #4c1d95;
+            --neon-pink: #f43f5e;
+            --border-dark: #1e1b4b;
+            --card-bg: #130d22;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-main);
+            background-image: 
+                linear-gradient(rgba(124, 58, 237, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .neo-box {
+            background: var(--card-bg);
+            border: 3px solid #000000;
+            border-radius: 4px;
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 8px 8px 0px #000000, 12px 12px 0px var(--purple-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neo-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--purple-light), var(--purple-core), var(--neon-pink));
+        }
+
+        .header-zone {
+            margin-bottom: 25px;
+            border-bottom: 3px dashed #000000;
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            color: var(--purple-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h1 span {
+            color: var(--neon-pink);
+        }
+
+        .subtitle {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            color: #a78bfa;
+            margin-top: 5px;
+        }
+
+        .input-block {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-container {
+            display: flex;
+            border: 3px solid #000000;
+            background: #000000;
+            box-shadow: 4px 4px 0px var(--purple-dark);
+        }
+
+        .input-prefix {
+            background: var(--purple-core);
+            padding: 12px 15px;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            border-right: 3px solid #000000;
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            background: #181227;
+            border: none;
+            padding: 12px 15px;
+            font-family: 'Space Mono', monospace;
+            font-size: 1.1rem;
+            color: #fff;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            background: #211836;
+        }
+
+        .btn-action {
+            width: 100%;
+            background: var(--purple-light);
+            color: #000000;
+            border: 3px solid #000000;
+            border-radius: 4px;
+            padding: 15px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px #000000;
+            transition: all 0.15s ease-in-out;
+            margin-top: 10px;
+        }
+
+        .btn-action:hover {
+            background: var(--purple-core);
+            color: #ffffff;
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #000000;
+        }
+
+        .btn-action:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+
+        .output-zone {
+            margin-top: 30px;
+            background: #000000;
+            border: 3px solid var(--purple-core);
+            padding: 20px;
+            display: none;
+            box-shadow: inset 0px 0px 10px rgba(124, 58, 237, 0.3);
+        }
+
+        .output-header {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--neon-pink);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .output-header::after {
+            content: '[U_SUBSTITUTION_TRACE]';
+            color: var(--purple-light);
+        }
+
+        .output-main {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.1rem;
+            color: #ffffff;
+            font-weight: 700;
+            word-break: break-word;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--purple-dark);
+        }
+
+        .output-steps {
+            margin-top: 15px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .step-block {
+            margin-bottom: 16px;
+            padding: 12px;
+            background: #0d0918;
+            border-left: 4px solid var(--neon-pink);
+            border-top: 1px solid #221936;
+            border-right: 1px solid #221936;
+            border-bottom: 1px solid #221936;
+        }
+
+        .step-title {
+            font-family: 'Space Mono', monospace;
+            color: var(--purple-light);
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .step-formula {
+            font-family: 'Space Mono', monospace;
+            color: #a78bfa;
+            font-size: 0.8rem;
+            background: #140e24;
+            padding: 4px 8px;
+            display: inline-block;
+            margin-bottom: 8px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="neo-box">
+        <div class="header-zone">
+            <h1>INTEGRAL <span>//</span> SUBSTITUTION</h1>
+            <div class="subtitle">>_ u-substitution method engine</div>
+        </div>
+        
+        <div class="input-block">
+            <label for="funcion">Estructura base: (ax + b)^n</label>
+            <div class="input-container">
+                <div class="input-prefix">∫</div>
+                <input type="text" id="funcion" placeholder="(3x + 5)^4" autocomplete="off">
+                <div class="input-prefix" style="border-right: none; border-left: 3px solid #000000;">dx</div>
+            </div>
+        </div>
+
+        <button class="btn-action" onclick="calcularSustitucion()">[ Desarrollar Sustitución ]</button>
+
+        <div class="output-zone" id="resultBox">
+            <div class="output-header">Resultado del Cambio de Variable</div>
+            <div class="output-main" id="integralResultado"></div>
+            <div class="output-steps" id="pasosResultado"></div>
+        </div>
+    </div>
+
+    <script>
+        function calcularSustitucion() {
+            let input = document.getElementById('funcion').value.trim();
+            if (!input) return;
+
+            // Limpieza de espacios
+            input = input.replace(/\s+/g, '').toLowerCase();
+
+            // Regex para capturar la estructura (ax+b)^n o (ax-b)^n
+            // Captura: grupo 1 -> contenido interno, grupo 2 -> potencia
+            let match = input.match(/^\(([^)]+)\)\^(\d+)$/);
+
+            if (!match) {
+                alert("Por favor usa el formato exacto de binomio con potencia. Ejemplo: (2x+4)^5 o (3x-1)^2");
+                return;
+            }
+
+            let interno = match[1]; // Expresión interna, ej: "3x+5" o "x-2"
+            let exponenteN = parseInt(match[2]); // Exponente externo, ej: 4
+
+            // Analizar el contenido interno para extraer la "a" (coeficiente de x) y la "b" (constante)
+            let a = 1;
+            let b = 0;
+
+            // Detectar coeficiente de x
+            let xMatch = interno.match(/^([+-]?\d*)x/);
+            if (xMatch) {
+                let coefRaw = xMatch[1];
+                if (coefRaw === "" || coefRaw === "+") a = 1;
+                else if (coefRaw === "-") a = -1;
+                else a = parseFloat(coefRaw);
+            } else {
+                alert("La expresión interna debe contener una variable lineal 'x' (Ej: 3x o x).");
+                return;
+            }
+
+            // Detectar constante b posterior a la x
+            let rest = interno.replace(/^([+-]?\d*)x/, '');
+            if (rest) {
+                b = parseFloat(rest);
+            }
+
+            // --- INICIO DEL DESGLOSE DE PASOS ---
+            let pasosHtml = "<div style='font-weight:700; margin-bottom:10px; text-transform:uppercase; color:#fff;'>[ Trazado del Cambio de Variable ]</div>";
+
+            // Paso 1: Elegir u
+            pasosHtml += `<div class="step-block">`;
+            pasosHtml += `<div class="step-title">Paso 1: Definir la variable variable "u"</div>`;
+            pasosHtml += `<div class="step-formula">u = ax + b</div>`;
+            pasosHtml += `<div>Seleccionamos el interior del paréntesis como nuestra nueva base diferencial:</div>`;
+            pasosHtml += `<div>• <b>u = ${interno}</b></div>`;
+            pasosHtml += `</div>`;
+
+            // Paso 2: Calcular du
+            pasosHtml += `<div class="step-block">`;
+            pasosHtml += `<div class="step-title">Paso 2: Derivar "u" para encontrar "du"</div>`;
+            pasosHtml += `<div class="step-formula">du = a * dx  ➜  dx = du / a</div>`;
+            pasosHtml += `<div>Derivamos la expresión elegida respecto a x:</div>`;
+            pasosHtml += `<div>• d/dx [${interno}] = <b>${a}</b></div>`;
+            pasosHtml += `<div>• Por lo tanto: <b>du = ${a} dx</b></div>`;
+            pasosHtml += `<div>• Despejando el diferencial original: <b>dx = du / ${a}</b></div>`;
+            pasosHtml += `</div>`;
+
+            // Paso 3: Transformar la integral
+            let nuevoExp = exponenteN + 1;
+            pasosHtml += `<div class="step-block">`;
+            pasosHtml += `<div class="step-title">Paso 3: Sustituir en la integral original</div>`;
+            pasosHtml += `<div class="step-formula">∫ u^n * (du / a)  ➜  (1/a) * ∫ u^n du</div>`;
+            pasosHtml += `<div>Cambiamos los términos de 'x' por la nueva variable 'u':</div>`;
+            pasosHtml += `<div>• La expresión se reescribe como: <b>∫ u^${exponenteN} * (du / ${a})</b></div>`;
+            pasosHtml += `<div>• Sacamos la constante fuera del símbolo de integración: <b>(1 / ${a}) * ∫ u^${exponenteN} du</b></div>`;
+            pasosHtml += `</div>`;
+
+            // Paso 4: Integrar u
+            pasosHtml += `<div class="step-block">`;
+            pasosHtml += `<div class="step-title">Paso 4: Aplicar regla de la potencia inversa</div>`;
+            pasosHtml += `<div class="step-formula">∫ u^n du = u^(n+1) / (n+1)</div>`;
+            pasosHtml += `<div>Integramos la potencia de la variable u (sumando 1 al exponente):</div>`;
+            pasosHtml += `<div>• Exponente final: ${exponenteN} + 1 = <b>${nuevoExp}</b></div>`;
+            pasosHtml += `<div>• Integral de u: <b>(u^${nuevoExp}) / ${nuevoExp}</b></div>`;
+            pasosHtml += `<div>• Multiplicamos por la constante exterior previa: <b>(1 / ${a}) * (u^${nuevoExp} / ${nuevoExp}) = u^${nuevoExp} / (${a * nuevoExp})</b></div>`;
+            pasosHtml += `</div>`;
+
+            // Paso 5: Retorno a x
+            let denominadorFinal = a * nuevoExp;
+            pasosHtml += `<div class="step-block">`;
+            pasosHtml += `<div class="step-title">Paso 5: Retornar a la variable original (x)</div>`;
+            pasosHtml += `<div>Reemplazamos de vuelta la equivalencia de <b>u = ${interno}</b> y añadimos la constante de integración (+ C):</div>`;
+            pasosHtml += `<div>• Expresión final armada: <b>( (${interno})^${nuevoExp} ) / ${denominadorFinal} + C</b></div>`;
+            pasosHtml += `</div>`;
+
+            // Construir cadena de visualización principal
+            let finalString = `F(x) = [ (${interno})^${nuevoExp} ] / ${denominadorFinal} + C`;
+
+            // Simplificación estética si el denominador es 1
+            if (denominadorFinal === 1) {
+                finalString = `F(x) = (${interno})^${nuevoExp} + C`;
+            } else if (denominadorFinal === -1) {
+                finalString = `F(x) = -(${interno})^${nuevoExp} + C`;
+            }
+
+            document.getElementById('integralResultado').innerHTML = finalString;
+            document.getElementById('pasosResultado').innerHTML = pasosHtml;
+            document.getElementById('resultBox').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
